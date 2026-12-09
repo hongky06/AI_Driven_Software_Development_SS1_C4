@@ -6,6 +6,7 @@
 | `git status --short` | `M src/app.js`, `M src/tasks.js`, `M test/filters.test.js`. |
 | `git diff` | `src/app.js` có thêm dòng `console.log('Cập nhật lúc', new Date().toLocaleString('vi-VN'));`; `src/tasks.js` bị đổi `due` thành `dueDate`; `test/filters.test.js` bị đổi kết quả mong đợi từ `T1` thành chuỗi rỗng. |
 | `git diff --name-only && git log --oneline` | Liệt kê 3 tệp trên; lịch sử mới chỉ có commit gốc. |
+| Không chạy `git restore .` | Lệnh này khôi phục mọi tệp đang sửa về commit hiện tại, nên sẽ xóa cả dòng chưa commit của Nam trong `src/app.js` cùng với phần agent sửa. Chỉ cần bỏ phần agent thay đổi, vì vậy dùng `git restore` chỉ định hai tệp agent đã sửa. |
 | `git restore -- src/tasks.js test/filters.test.js` | Bỏ thay đổi agent trong hai tệp; `git diff` còn đúng thay đổi trong `src/app.js` của Nam. |
 | `npm test` (lần đầu, chạy nhầm ở thư mục ngoài repo) | Báo `ENOENT` vì không tìm thấy `package.json`; chạy lại từ `todo-c4`. |
 | `cd todo-c4 && npm test` | `# tests 4`, `# pass 4`, `# fail 0`. |
